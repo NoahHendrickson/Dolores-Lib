@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Docs/Introduction" />
+
+# Dolores-Lib
+
+Dolores-Lib is a React component library for apps that commonly use Next.js. The package itself is built with Vite so it can ship reusable React components, type declarations, and a CSS entry without coupling the core package to a Next.js runtime.
+
+## Install
+
+```bash
+pnpm add dolores-lib
+```
+
+Import the stylesheet once in your app shell. In a Next.js App Router app, this belongs in `app/layout.tsx`.
+
+```tsx
+import 'dolores-lib/styles.css'
+```
+
+## Theme Contract
+
+Dolores-Lib uses Tailwind CSS v4 tokens, shadcn/ui conventions, and a `.dark` class for dark mode. Consumers can toggle dark mode by adding or removing `.dark` on the root document element.
+
+## Typography and Icons
+
+Geist is mapped to Tailwind's `font-sans` and `font-mono` tokens. Phosphor icons are used in examples and can be passed into components as regular React nodes.

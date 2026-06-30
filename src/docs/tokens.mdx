@@ -1,0 +1,57 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Docs/Tokens" />
+
+# Design Tokens
+
+Dolores-Lib uses the dolores-ds token system from `src/styles/theme.css`, with shadcn-compatible aliases in `src/styles/globals.css` for backward compatibility.
+
+Dark mode works with either `.dark` or `.dark-mode` on an ancestor element.
+
+<div className="grid gap-4 md:grid-cols-2">
+  <div className="rounded-xl border bg-card p-5 text-card-foreground shadow-sm">
+    <h2 className="mb-2 text-lg font-semibold">Light Surface</h2>
+    <p className="text-muted-foreground">Semantic tokens like `bg-primary`, `text-secondary`, and `ring-brand` resolve through the dolores-ds palette.</p>
+  </div>
+  <div className="dark rounded-xl border bg-card p-5 text-card-foreground shadow-sm">
+    <h2 className="mb-2 text-lg font-semibold">Dark Surface</h2>
+    <p className="text-muted-foreground">Dark overrides flip backgrounds, borders, and utility badge scales automatically.</p>
+  </div>
+</div>
+
+## Brand Blue
+
+Primary actions use the custom brand scale. Brand 500 is `rgb(81 156 255)` (`#519CFF`).
+
+<div className="flex flex-wrap gap-2">
+  <div className="flex size-12 items-center justify-center rounded-lg bg-brand-solid text-xs font-medium text-white">500</div>
+  <div className="flex size-12 items-center justify-center rounded-lg bg-brand-600 text-xs font-medium text-white">600</div>
+  <div className="flex size-12 items-center justify-center rounded-lg bg-brand-700 text-xs font-medium text-white">700</div>
+</div>
+
+Use `bg-brand-solid` for primary buttons and checked controls. Use shadcn aliases (`bg-primary`, `text-primary-foreground`) only when you need backward-compatible class names — they map to the same brand values.
+
+## Dual Token Layers
+
+| dolores-ds class | shadcn alias | Purpose |
+| --- | --- | --- |
+| `bg-primary` | `bg-background` | White / surface background |
+| `text-primary` | `text-foreground` | Primary text |
+| `text-tertiary` | `text-muted-foreground` | Secondary / muted text |
+| `bg-brand-solid` | `bg-primary` (shadcn) | Primary action fill |
+| `text-white` | `text-primary-foreground` | Text on brand fills |
+| `bg-secondary` | `bg-secondary` | Neutral secondary surface |
+| `ring-brand` | `ring-ring` | Focus ring |
+| `text-error-primary` | `text-destructive` | Error text |
+
+## Typography
+
+<div className="space-y-3 rounded-xl border p-5">
+  <p className="font-sans text-2xl font-semibold tracking-tight">Geist Sans powers interface typography.</p>
+  <p className="text-display-sm font-semibold">Display sizes use the `text-display-*` scale.</p>
+  <code className="font-mono text-sm">Geist Mono powers code and technical labels.</code>
+</div>
+
+## Chunky Shadows
+
+Interactive controls (buttons, inputs, checkboxes, tabs) use inset-bottom shelf shadows defined in `src/styles/shadows.ts`. Copy these constants when styling new components to match the dolores-ds look.
