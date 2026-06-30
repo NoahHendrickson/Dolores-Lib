@@ -1,7 +1,7 @@
 {
   "name": "dolores-lib",
   "private": false,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "keywords": [
     "react",
@@ -73,6 +73,14 @@
     "vitest": "^4.1.9"
   },
   "description": "Dolores-Lib is a React component library for Next.js apps, built with shadcn/ui, Base UI, Tailwind CSS, and Storybook.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NoahHendrickson/Dolores-Lib.git"
+  },
+  "homepage": "https://github.com/NoahHendrickson/Dolores-Lib#readme",
+  "bugs": {
+    "url": "https://github.com/NoahHendrickson/Dolores-Lib/issues"
+  },
   "sideEffects": [
     "**/*.css"
   ],

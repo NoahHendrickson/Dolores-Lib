@@ -48,4 +48,4 @@ export const buttonHighlightBefore =
 export const buttonContentShift = '[&_svg]:-translate-y-px'
 
 export const tabsSelectedShadow =
-  'group-data-[variant=default]/tabs-list:data-active:shadow-[0_1px_2px_rgba(0,0,0,0.05),inset_0_0_0_1px_rgba(0,0,0,0.24),inset_0_-4px_0_rgba(0,0,0,0.12)]'
+  'group-data-[type=button-minimal]/tabs-list:data-active:shadow-[0_1px_2px_rgba(0,0,0,0.05),inset_0_0_0_1px_rgba(0,0,0,0.24),inset_0_-4px_0_rgba(0,0,0,0.12)]'

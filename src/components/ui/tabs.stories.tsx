@@ -22,34 +22,8 @@ type Args = {
   withBadges?: boolean
 }
 
-function getTabsListProps(type: TabType = 'underline', fullWidth?: boolean) {
-  switch (type) {
-    case 'underline':
-      return {
-        variant: 'line' as const,
-        className: cn(fullWidth && 'w-full gap-4'),
-      }
-    case 'button-brand':
-      return {
-        variant: 'default' as const,
-        className:
-          '[&_[data-slot=tabs-trigger][data-active]]:bg-brand-primary_alt [&_[data-slot=tabs-trigger][data-active]]:text-brand-secondary [&_[data-slot=tabs-trigger][data-active]_svg]:text-fg-brand-secondary_hover',
-      }
-    case 'button-gray':
-      return {
-        variant: 'default' as const,
-        className:
-          '[&_[data-slot=tabs-trigger]:hover]:bg-primary_hover [&_[data-slot=tabs-trigger][data-active]]:bg-primary_hover [&_[data-slot=tabs-trigger][data-active]]:text-secondary',
-      }
-    case 'button-border':
-      return { variant: 'default' as const }
-    case 'button-minimal':
-      return { variant: 'default' as const }
-    default: {
-      const _exhaustive: never = type
-      return _exhaustive
-    }
-  }
+function toTabsListType(type: TabType): 'button-brand' | 'button-gray' | 'button-border' | 'button-minimal' | 'line' {
+  return type === 'underline' ? 'line' : type
 }
 
 function tabTriggerClassName(size: 'sm' | 'md' = 'sm') {
@@ -61,14 +35,14 @@ function showPillColorBadge(type: TabType) {
 }
 
 function TabsExample({ size = 'sm', type = 'underline', fullWidth, withIcons, withBadges }: Args) {
-  const listProps = getTabsListProps(type, fullWidth)
+  const listType = toTabsListType(type)
   const triggerSizeClass = tabTriggerClassName(size)
   const pillBadge = showPillColorBadge(type)
 
   return (
     <div className="w-full max-w-2xl">
       <Tabs defaultValue="overview">
-        <TabsList variant={listProps.variant} className={listProps.className}>
+        <TabsList type={listType} className={cn(fullWidth && listType === 'line' && 'w-full gap-4')}>
           <TabsTrigger value="overview" className={triggerSizeClass}>
             {withIcons ? <ChartBar aria-hidden="true" /> : null}
             Overview
@@ -113,7 +87,7 @@ const meta: Meta<Args> = {
     docs: {
       description: {
         component:
-          'Accessible tabs built on Base UI. Compose `Tabs` + `TabsList` + `TabsTrigger` + `TabsContent`. The `TabsList` accepts `variant` (`default`, `line`) mapped from dolores-ds tab types (`button-brand`, `button-gray`, `button-border`, `button-minimal`, `underline`). Vertical orientation swaps `underline` for `line`.',
+          'Accessible tabs built on Base UI. Compose `Tabs` + `TabsList` + `TabsTrigger` + `TabsContent`. The `TabsList` accepts `type` (`button-brand`, `button-gray`, `button-border`, `button-minimal`, `line`). Use `line` for underline tabs; vertical orientation also uses `line`.',
       },
     },
   },
@@ -159,7 +133,7 @@ export const Vertical: Story = {
   render: () => (
     <Tabs orientation="vertical" defaultValue="overview">
       <div className="flex gap-6">
-        <TabsList variant="line" orientation="vertical">
+        <TabsList type="line" orientation="vertical">
           <TabsTrigger value="overview">
             <ChartBar aria-hidden="true" />
             Overview
